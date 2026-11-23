@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>566562290184-2u5sf2388fk7mm1683dts9juurgvplnu.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.566562290184-2u5sf2388fk7mm1683dts9juurgvplnu</string>
+	<key>API_KEY</key>
+	<string>AIzaSyBFgIyMjELf-woq3AoOwzgDYzwtDI2Ramw</string>
+	<key>GCM_SENDER_ID</key>
+	<string>566562290184</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.ashika567.roam</string>
+	<key>PROJECT_ID</key>
+	<string>roam-8d063</string>
+	<key>STORAGE_BUCKET</key>
+	<string>roam-8d063.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:566562290184:ios:f690e322100baf8ab56fbd</string>
+</dict>
+</plist>

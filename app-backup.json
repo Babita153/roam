@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "roam",
+    "slug": "roam",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./src/assets/roam-app-logo.png",
+    "scheme": "roam",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "icon": "./src/assets/roam-app-logo.png",
+      "bundleIdentifier": "com.ashika567.roam",
+      "googleServicesFile": "./GoogleService-Info.plist"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.ashika567.roam"
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./src/assets/roam-app-logo.png"
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#208AEF",
+          "image": "./src/assets/app-logo.png",
+          "imageWidth": 76
+        }
+      ],
+      "expo-asset",
+      "expo-image",
+      "expo-web-browser",
+      "@react-native-firebase/app",
+      "@react-native-firebase/auth",
+      "@react-native-google-signin/google-signin",
+      "expo-status-bar"
+    ],
+    "experiments": {
+      "typedRoutes": false,
+      "reactCompiler": true
+    }
+  }
+}
