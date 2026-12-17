@@ -1,11 +1,15 @@
 import { Ionicons } from '@react-native-vector-icons/ionicons';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
-export const BackButton = ({ onPress, color="black" }: any) => {
+export const BackButton = ({ onPress, color = "black", showText= true }: any) => {
     return (
         <Pressable style={styles.container} onPress={onPress}>
             <Ionicons name="arrow-back" size={18} color={color} />
-            <Text style={[styles.text, {color}]}>Back</Text>
+            {showText && (
+                <Text style={[styles.text, { color }]}>
+                    Back
+                </Text>
+            )}
         </Pressable>
     )
 }

@@ -39,12 +39,12 @@ const EditProfile = ({ navigation, errors }: any) => {
     const { handleToggle } = useList(form, updateData);
 
     const handleSave = () => {
-        if (!form.name || !form.email || !form.phone || !form.bio || !form.city || !form.country) {
+        if (!form.name || !form.email || !form.phone || !form.city || !form.country) {
             Alert.alert('Error', 'Please fill all required fields');
             return;
         }
 
-        if(!isConnected){return;}
+        if(!isConnected) return;
 
         const updatedUser = {
             ...profile,

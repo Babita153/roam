@@ -4,10 +4,15 @@ import { NavigationContainer } from '@react-navigation/native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { StyleSheet, Text, View } from 'react-native';
 import Toast, { BaseToastProps } from 'react-native-toast-message';
+
+import { useEffect } from 'react';
+import * as Notifications from 'expo-notifications';
+
+import { requestNotificationPermission, setupNotificationChannel} from '@/services';
 // import { Provider } from 'react-redux';
 
 import RootNavigator from '@/navigation/RootNavigator';
-import { RootProvider } from '@/context/RootProvider';
+import { RootProvider } from '@/context';
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1 }, },
@@ -25,8 +30,6 @@ const toastConfig = {
       </View>
     );
   },
-
-
 
   networkStatus: ({ text1 }: BaseToastProps) => {
     const message = text1?.toLowerCase() || '';
@@ -46,31 +49,36 @@ const toastConfig = {
       <Text style={styles.toastText}>{text1}</Text>
     </View>
   ),
-
-
-  // networkStatus: ({ text1 }: BaseToastProps) => {
-  //   const isOffline = text1?.toLowerCase().includes('no network');
-  //   return (
-  //     <View style={[styles.customToastContainer,{backgroundColor: isOffline ? '#DC2626' : '#16A34A'}]}>
-  //       <Ionicons name={isOffline ? 'cloud-offline' : 'wifi'} size={20} color="#FFFFFF"/>
-  //       <Text style={styles.toastText}>{text1}</Text>
-  //     </View>
-  //   );
-  // },
-
-
-  // networkStatus: ({text1}: BaseToastProps) => {
-  //   const isOffline = text1?.toLowerCase().includes('no network');
-  //   return (
-  //     <View style={styles.customToastContainer}>
-  //       <Ionicons name={ isOffline ? 'cloud-offline' : 'wifi'} size={18} color="#f6ecec"/>
-  //       <Text style={styles.toastText}>{text1}</Text>
-  //     </View>
-  //   )
-  // }
 };
 
 const App = () => {
+  useEffect(() => {
+    // Set up notifications when ROAM starts
+    const initializeNotifications = async () => {
+      await setupNotificationChannel();
+      await requestNotificationPermission();
+    };
+
+    initializeNotifications();
+
+    // Listen for notifications received while app is open
+    const receiveListener = Notifications.addNotificationReceivedListener(notification => {
+        console.log('ROAM notification received:', notification);
+      });
+
+    // Listen when user taps a notification
+    const responseListener = Notifications.addNotificationResponseReceivedListener(response => {
+        const data = response.notification.request.content.data;
+        console.log('Notification tapped:', data);
+      });
+
+    // Remove listeners when component unmounts
+    return () => {
+      receiveListener.remove();
+      responseListener.remove();
+    };
+  }, []);
+
   return (
     // <Provider store={store}>
     <RootProvider>
@@ -88,32 +96,6 @@ const App = () => {
 export default App;
 
 const styles = StyleSheet.create({
-  // customToastContainer: {
-  //   height: 40,
-  //   width: '90%',
-  //   backgroundColor: '#1E2D2A',
-  //   borderRadius: 20,
-  //   flexDirection: 'row',
-  //   alignItems: 'center',
-  //   justifyContent: "center",
-  //   paddingHorizontal: 20,
-  //   shadowColor: '#000',
-  //   shadowOffset: { width: 0, height: 2 },
-  //   shadowOpacity: 0.25,
-  //   shadowRadius: 3.84,
-  //   elevation: 5,
-  //   gap: 6,
-  // },
-  // // iconStyle: {
-  // //   marginRight: 4,
-  // // },
-  // toastText: {
-  //   color: '#ffffff',
-  //   fontSize: 14,
-  //   fontWeight: '500',
-  // },
-
-
   customToastContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -129,5 +111,4 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
   },
-
 });

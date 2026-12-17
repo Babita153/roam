@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useQuery, useInfiniteQuery } from '@tanstack/react-query';
 import { LIMIT } from '@/constants/api';
 import { useProductContext } from '@/context/ProductContext';
-import { fetchProductsApi,fetchProductCategoriesApi,searchProductsApi} from '@/services/productService';
+import { fetchProductsApi,fetchProductCategoriesApi,searchProductsApi} from '@/services';
 import { Product } from '@/types/product';
 
 type ProductsResponse = {
@@ -100,7 +100,7 @@ export const useProduct = () => {
 
 // import { LIMIT } from '@/constants/api';
 // import { useProductContext } from '@/context/ProductContext';
-// import {fetchProductsApi,fetchProductCategoriesApi,searchProductsApi} from '@/services/productService';
+// import {fetchProductsApi,fetchProductCategoriesApi,searchProductsApi} from '@/services';
 // import { Product } from '@/types/product';
 
 // export const useProduct = () => {
@@ -212,7 +212,7 @@ export const useProduct = () => {
 
 // // import { LIMIT } from '@/constants/api';
 // // import { useProductContext } from '@/context/ProductContext';
-// // import { fetchProductsApi, searchProductsApi } from '@/services/productService';
+// // import { fetchProductsApi, searchProductsApi } from '@/services';
 // // import { Product } from '@/types/product';
 // // import { useQuery } from '@tanstack/react-query';
 // // import { useEffect, useMemo, useState } from 'react';
@@ -312,7 +312,7 @@ export const useProduct = () => {
 
 // // import { useState, useEffect, useMemo } from 'react';
 // // import { useQuery } from '@tanstack/react-query';
-// // import { fetchProductsApi } from '@/services/productService';
+// // import { fetchProductsApi } from '@/services';
 // // import { Product } from '@/types/product';
 // // import { LIMIT } from '@/constants/api';
 // // import { useProductContext } from '@/context/ProductContext';

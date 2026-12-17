@@ -12,7 +12,7 @@ const Essentials = ({ navigation }: EssentialsProps) => {
   const { cartCount } = useCart();
   const { wishlistCount } = useWishlist();
 
-  const [promptVariant, setPromptVariant] = useState<false | GuestVariant>(false);
+  const [ promptVariant, setPromptVariant ] = useState<false | GuestVariant>(false);
 
   const {
     products, 

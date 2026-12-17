@@ -1,19 +1,17 @@
+import {useAppHandler} from '@/hooks';
 import React from 'react';
-import { UserProvider } from './UserContext';
-import { CartProvider } from './CartContext';
-import { WishlistProvider } from './WishlistContext';
-import { OrderProvider } from './OrderContext';
-import { JourneyProvider } from './JourneyContext';
-import { GalleryProvider } from './GalleryContext';
-import { ProductProvider } from './ProductContext';
-import { NetworkProvider } from './NetworkContext';
-import AppLifecycleHandler from '@/hooks/AppLifecycleHandler';
+import { NetworkProvider, UserProvider, ProductProvider, CartProvider, WishlistProvider, OrderProvider, JourneyProvider, GalleryProvider } from './index'
+
+const AppHandler = () => {
+    useAppHandler();
+    return null;
+}
 
 export const RootProvider = ({ children }: { children: React.ReactNode }) => {
     return (
         <NetworkProvider>
             <UserProvider>
-                <AppLifecycleHandler/>
+                <AppHandler/>
                 <ProductProvider>
                     <CartProvider>
                         <WishlistProvider>

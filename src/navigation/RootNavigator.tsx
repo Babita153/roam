@@ -1,10 +1,10 @@
 
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
+// import { useEffect } from 'react';
 
 import AppNavigator from './AppNavigator';
-import AuthNavigator from './AuthNavigator';
+// import AuthNavigator from './AuthNavigator';
 import { useUserContext } from '@/context/UserContext';
 
 const Stack = createNativeStackNavigator();
@@ -14,20 +14,24 @@ void SplashScreen.preventAutoHideAsync();
 const RootNavigator = () => {
   const { isLoggedIn } = useUserContext();
 
-  useEffect(() => {
-    if (isLoggedIn !== null) {
-      SplashScreen.hideAsync();
-    }
-  }, [isLoggedIn]);
+  // useEffect(() => {
+  //   if (isLoggedIn !== null) {
+  //     SplashScreen.hideAsync();
+  //   }
+  // }, [isLoggedIn]);
 
-  // Wait for Firebase to check the login status.
-  if (isLoggedIn === null) {
-    return null;
-  }
+  // // Wait for Firebase to check the login status.
+  // if (isLoggedIn === null) {
+  //   return null;
+  // }
 
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-      {!isLoggedIn ? (
+      <Stack.Screen
+          name="AppNavigator"
+          component={AppNavigator}
+        />
+      {/* {!isLoggedIn ? (
         <>
           <Stack.Screen
             name="AuthNavigator"
@@ -44,7 +48,7 @@ const RootNavigator = () => {
           name="AppNavigator"
           component={AppNavigator}
         />
-      )}
+      )} */}
     </Stack.Navigator>
   );
 };

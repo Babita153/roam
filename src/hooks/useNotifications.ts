@@ -1,45 +1,66 @@
-import * as Device from 'expo-device';
-import * as Notifications from 'expo-notifications';
-import { Alert } from 'react-native';
-
-Notifications.setNotificationHandler({
-    handleNotification: async () => ({
-        shouldShowAlert: true,
-        shouldPlaySound: true,
-        shouldShowBanner: true,
-        shouldShowList: true,
-        shouldSetBadge: false,
-    }),
-});
+import { useEffect, useState } from 'react';
+import { NotificationItem, subscribeToNotifications, markNotificationAsRead, markAllNotificationsAsRead, deleteNotification} from '@/services';
 
 export const useNotifications = () => {
-    const getFirebaseToken = async () => {
-        if (!Device.isDevice) {
-            alert('Must use a real physical phone for push notifications!');
-            return null;
-        }
+  const [notifications, setNotifications] = useState<NotificationItem[]>([]);
 
-        const { status: existingStatus } = await Notifications.getPermissionsAsync();
-        let finalStatus = existingStatus;
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-        if (existingStatus !== 'granted') {
-            const { status } = await Notifications.requestPermissionsAsync();
-            finalStatus = status;
-        }
+  // Count unread notifications
+  const unreadCount = notifications.filter(item => !item.isRead).length;
 
-        if (finalStatus !== 'granted') {
-            Alert.alert('Error', 'Notifications permissions were denied!');
-            return null;
-        }
+  useEffect(() => {
+    const unsubscribe = subscribeToNotifications(
+      data => {
+        setNotifications(data);
+        setLoading(false);
+        setError(null);
+      },
+      err => {
+        setError(err.message);
+        setLoading(false);
+      },
+    );
 
-        try {
-            const nativeToken = await Notifications.getDevicePushTokenAsync();
-            return nativeToken.data;
-        } catch (error) {
-            console.log('Error fetching:', error);
-            return null;
-        }
-    };
+    // Stop listening when screen is removed
+    return () => unsubscribe();
+  }, []);
 
-    return { getFirebaseToken };
+  // Mark one notification as read
+  const markAsRead = async (id: string) => {
+    try {
+      await markNotificationAsRead(id);
+    } catch (err) {
+      console.log('Mark read error:', err);
+    }
+  };
+
+  // Mark all as read
+  const markAllAsRead = async () => {
+    try {
+      await markAllNotificationsAsRead();
+    } catch (err) {
+      console.log('Mark all error:', err);
+    }
+  };
+
+  // Delete notification
+  const removeNotification = async (id: string) => {
+    try {
+      await deleteNotification(id);
+    } catch (err) {
+      console.log('Delete error:', err);
+    }
+  };
+
+  return {
+    notifications,
+    unreadCount,
+    loading,
+    error,
+    markAsRead,
+    markAllAsRead,
+    removeNotification,
+  };
 };

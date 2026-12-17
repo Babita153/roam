@@ -38,12 +38,26 @@
           }
         }
       ],
+      "expo-notifications",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Allow roam to use the microphone.",
+          "speechRecognitionPermission": "Allow roam to use speech recognition."
+        }
+      ],
       [
         "expo-splash-screen",
         {
           "backgroundColor": "#208AEF",
           "image": "./src/assets/app-logo.png",
           "imageWidth": 76
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow roam to access your microphone for voice messages."
         }
       ],
       "expo-asset",

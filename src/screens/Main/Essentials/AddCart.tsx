@@ -28,7 +28,7 @@ const AddCart = ({ navigation, }: any) => {
 
     const header = () => {
         return (
-            <View style={{ paddingBottom: 20, }}>
+            <View style={{ paddingBottom: 20}}>
                 <BackButton onPress={handleBack} />
             </View>
         )

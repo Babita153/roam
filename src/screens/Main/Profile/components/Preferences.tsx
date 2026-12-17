@@ -43,6 +43,7 @@ export const Preferences = ({trips= [], interests= []}: any) => {
 const styles = StyleSheet.create({
   header: {
     marginTop: 20,
+    gap:10,
   },
 
   heading: {

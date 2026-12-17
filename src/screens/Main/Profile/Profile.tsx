@@ -8,6 +8,7 @@ import { CustomButton, SectionHeader } from '@/components';
 import { useUserContext } from '@/context/UserContext';
 import { useNetworkContext } from '@/context/NetworkContext';
 
+
 const Profile = () => {
   // const dispatch = useAppDispatch();
   // const { isLoggedIn } = useAppSelector((state: any) => state.user || {});
@@ -23,7 +24,7 @@ const Profile = () => {
   };
 
   const handleSignOut = () => {
-    if(!isConnected) return;
+    if (!isConnected) return;
     clearUserSession();
   };
 
@@ -37,7 +38,7 @@ const Profile = () => {
         </ScrollView>
       </View>
     );
-  }
+  };
 
   return (
     <View style={styles.container}>
@@ -48,6 +49,11 @@ const Profile = () => {
           <InfoCard profileImage={profile?.profileImage} name={profile?.name} email={profile?.email} country={profile?.country} />
 
           <CustomButton title='Edit profile' variant="primary" onPress={handleButton} />
+          <CustomButton
+            title="Messages"
+            variant="secondary"
+            onPress={() => navigation.navigate('ChatList')}
+          />
 
           <Details data={profile} />
           <Preferences trips={profile?.trips} interests={profile?.interests} />

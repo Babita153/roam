@@ -68,25 +68,25 @@ export const SignIn = ({
     }
   };
 
-  // Verify OTP
-  const handleVerifyOTP = async () => {
-    if (!otp.trim() || otp.length !== 6) {
-      Alert.alert('Invalid OTP', 'Please enter the 6-digit OTP.');
-      return;
-    }
+  // // Verify OTP
+  // const handleVerifyOTP = async () => {
+  //   if (!otp.trim() || otp.length !== 6) {
+  //     Alert.alert('Invalid OTP', 'Please enter the 6-digit OTP.');
+  //     return;
+  //   }
 
-    try {
-      setLoading(true);
+  //   try {
+  //     setLoading(true);
 
-      await verifyPhoneOTP(confirmation, otp.trim());
+  //     await verifyPhoneOTP(confirmation, otp.trim());
 
-      onPhoneLoginSuccess?.();
-    } catch (error: any) {
-      Alert.alert('Verification Failed', error.message);
-    } finally {
-      setLoading(false);
-    }
-  };
+  //     onPhoneLoginSuccess?.();
+  //   } catch (error: any) {
+  //     Alert.alert('Verification Failed', error.message);
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
 
   // Google login
   const handleGoogleLogin = async () => {
@@ -108,18 +108,12 @@ export const SignIn = ({
         Sign in to return to your travel journal.
       </Text>
 
-      {/* Login mode selection */}
-      <View style={styles.modeContainer}>
-        <Text
-          style={[
-            styles.modeText,
-            loginMode === 'email' && styles.activeMode,
-          ]}
+      {/* <View style={styles.modeContainer}>
+        <Text style={[styles.modeText, loginMode === 'email' && styles.activeMode]}
           onPress={() => {
             setLoginMode('email');
             setConfirmation(null);
-          }}
-        >
+          }}>
           Email
         </Text>
 
@@ -135,55 +129,50 @@ export const SignIn = ({
         >
           Phone OTP
         </Text>
-      </View>
+      </View> 
 
-      {loginMode === 'email' ? (
-        <>
-          {hasErrors && (
-            <View style={styles.errorBanner}>
-              <Text style={styles.errorBannerText}>
-                Please fix the highlighted fields to continue.
-              </Text>
-            </View>
-          )}
+       {loginMode === 'email' ? (
+        <> */}
 
-          <CustomInput
-            label="Email address"
-            required
-            placeholder="you@example.com"
-            keyboardType="email-address"
-            autoCapitalize="none"
-            value={data.email}
-            onChangeText={(val: string) =>
-              updateData('email', val)
-            }
-            error={errors?.email}
-          />
-
-          <CustomInput
-            label="Password"
-            required
-            placeholder="At least 8 characters"
-            autoCapitalize="none"
-            value={data.password}
-            onChangeText={(val: string) =>
-              updateData('password', val)
-            }
-            error={errors?.password}
-            secureTextEntry={isSecure}
-            onToggleSecure={() => setIsSecure(!isSecure)}
-          />
-
-          <CustomButton
-            title="Sign In"
-            onPress={onSubmit}
-          />
-
-          <Text style={styles.subheading}>
-            Forgot password? Use the password reset option when
-            available.
+      {hasErrors && (
+        <View style={styles.errorBanner}>
+          <Text style={styles.errorBannerText}>
+            Please fix the highlighted fields to continue.
           </Text>
-        </>
+        </View>
+      )}
+
+      <CustomInput
+        label="Email address"
+        required
+        placeholder="you@example.com"
+        keyboardType="email-address"
+        autoCapitalize="none"
+        value={data.email}
+        onChangeText={(val: string) => updateData('email', val)}
+        error={errors?.email}
+      />
+
+      <CustomInput
+        label="Password"
+        required
+        placeholder="At least 8 characters"
+        autoCapitalize="none"
+        value={data.password}
+        onChangeText={(val: string) => updateData('password', val)}
+        error={errors?.password}
+        secureTextEntry={isSecure}
+        onToggleSecure={() => setIsSecure(!isSecure)}
+      />
+
+      <CustomButton title="Sign In" onPress={onSubmit} />
+
+      <Text style={styles.subheading}>
+        Forgot password? Use the password reset option when
+        available.
+      </Text>
+      
+      {/* </>
       ) : (
         <>
           <CustomInput
@@ -228,7 +217,7 @@ export const SignIn = ({
             </>
           )}
         </>
-      )}
+      )} */}
 
       <View style={styles.dividerContainer}>
         <View style={styles.divider} />
@@ -249,7 +238,7 @@ export const SignIn = ({
           onPress={onContinueAsGuest}
         />
       </View>
-    </View>
+    </View >
   );
 };
 
@@ -320,6 +309,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
 
 
 

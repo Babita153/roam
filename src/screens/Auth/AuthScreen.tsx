@@ -1,54 +1,18 @@
-
 import { useState } from 'react';
-
-import {
-  Alert,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import {Alert,KeyboardAvoidingView,Platform,ScrollView,StyleSheet,Text,TouchableOpacity,View,} from 'react-native';
 
 import { useUserContext } from '@/context/UserContext';
+import { AuthErrors, validateSignIn, validateStep1, validateStep4} from '@/utils/authValidation';
+import { BackButton, Header } from '@/components';
 
-import {
-  AuthErrors,
-  validateSignIn,
-  validateStep1,
-  validateStep4,
-} from '@/utils/authValidation';
-
-import { BackButton, Header } from '../../components';
-
-import {
-  SignIn,
-  Step1,
-  Step2,
-  Step3,
-  Step4,
-} from './components';
+import { SignIn, Step1, Step2, Step3, Step4} from './components';
 
 const AuthScreen = ({ navigation, route }: any) => {
-  const {
-    signupStep1,
-    completeProfile,
-    signInUser,
-    signInWithGoogle,
-    sendPhoneOTP,
-    verifyPhoneOTP,
-  } = useUserContext();
+  const { signupStep1, completeProfile, signInUser, signInWithGoogle} = useUserContext();
 
-  const [activeTab, setActiveTab] = useState<'SignUp' | 'SignIn'>(
-    route.params?.screenMode || 'SignIn'
-  );
-
+  const [activeTab, setActiveTab] = useState<'SignUp' | 'SignIn'>(route.params?.screenMode || 'SignIn');
   const [step, setStep] = useState(1);
-
   const [errors, setErrors] = useState<AuthErrors>({});
-
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -64,9 +28,7 @@ const AuthScreen = ({ navigation, route }: any) => {
   });
 
   // Continue as guest.
-  const handleGuest = () => {
-    navigation.getParent()?.navigate('AppNavigator');
-  };
+  const handleGuest = () => {navigation.getParent()?.navigate('AppNavigator')};
 
   // Update form data.
   const updateFormData = (key: string, value: any) => {
@@ -86,10 +48,7 @@ const AuthScreen = ({ navigation, route }: any) => {
     }
 
     if (!formData.acceptedTerms) {
-      Alert.alert(
-        'Terms & Conditions',
-        'Please accept the Terms & Conditions to continue.'
-      );
+      Alert.alert('Terms & Conditions','Please accept the Terms & Conditions to continue.');
       return;
     }
 
@@ -97,15 +56,9 @@ const AuthScreen = ({ navigation, route }: any) => {
       setErrors({});
       await signupStep1(formData);
 
-      Alert.alert(
-        'Details Saved',
-        'Your signup details have been saved.'
-      );
+      Alert.alert('Details Saved','Your signup details have been saved.');
     } catch (error: any) {
-      Alert.alert(
-        'Error',
-        error?.message || 'Unable to save your details.'
-      );
+      Alert.alert('Error', error?.message || 'Unable to save your details.');
     }
   };
 
@@ -121,23 +74,16 @@ const AuthScreen = ({ navigation, route }: any) => {
           {
             name: 'AppNavigator',
             state: {
-              routes: [
-                {
+              routes: [{
                   name: 'BottomTabNavigator',
-                  state: {
-                    routes: [{ name: 'Home' }],
-                  },
-                },
-              ],
+                  state: {routes: [{ name: 'Home' }]},
+              }],
             },
           },
         ],
       });
     } catch (error: any) {
-      Alert.alert(
-        'Error',
-        error?.message || 'Unable to continue.'
-      );
+      Alert.alert('Error', error?.message || 'Unable to continue.');
     }
   };
 
@@ -171,19 +117,10 @@ const AuthScreen = ({ navigation, route }: any) => {
         await completeProfile(formData);
 
         setErrors({});
-
-        Alert.alert(
-          'Sign Up Complete!',
-          'Your account has been created successfully.'
-        );
-
-        // Firebase auth listener updates RootNavigator.
+        Alert.alert('Sign Up Complete!','Your account has been created successfully.');
       }
     } catch (error: any) {
-      Alert.alert(
-        'Authentication Error',
-        error?.message || 'Something went wrong. Please try again.'
-      );
+      Alert.alert('Authentication Error', error?.message || 'Something went wrong. Please try again.');
     }
   };
 
@@ -191,22 +128,15 @@ const AuthScreen = ({ navigation, route }: any) => {
   const handleGoogleLogin = async () => {
     try {
       await signInWithGoogle();
-
-      setErrors({});
-
-      // RootNavigator handles navigation automatically.
+      setErrors({});  // RootNavigator handles navigation automatically.
     } catch (error: any) {
-      Alert.alert(
-        'Google Sign-In Error',
-        error?.message || 'Google Sign-In failed.'
-      );
+      Alert.alert('Google Sign-In Error', error?.message || 'Google Sign-In failed.');
     }
   };
 
   // Phone login success callback.
   const handlePhoneLoginSuccess = () => {
     setErrors({});
-
     // Firebase auth listener automatically opens AppNavigator.
   };
 
@@ -223,20 +153,14 @@ const AuthScreen = ({ navigation, route }: any) => {
       }
 
       if (!formData.acceptedTerms) {
-        Alert.alert(
-          'Terms & Conditions',
-          'Please accept the Terms & Conditions to continue.'
-        );
+        Alert.alert('Terms & Conditions','Please accept the Terms & Conditions to continue.');
         return;
       }
 
       try {
         await signupStep1(formData);
       } catch (error: any) {
-        Alert.alert(
-          'Error',
-          error?.message || 'Unable to save your details.'
-        );
+        Alert.alert('Error',error?.message || 'Unable to save your details.');
         return;
       }
     }
@@ -269,8 +193,8 @@ const AuthScreen = ({ navigation, route }: any) => {
           onBack={handleBack}
           onSubmit={handleAuthSubmit}
           onGoogleLogin={handleGoogleLogin}
-          sendPhoneOTP={sendPhoneOTP}
-          verifyPhoneOTP={verifyPhoneOTP}
+          // sendPhoneOTP={sendPhoneOTP}
+          // verifyPhoneOTP={verifyPhoneOTP}
           onPhoneLoginSuccess={handlePhoneLoginSuccess}
           onContinueAsGuest={handleGuest}
           errors={errors}
@@ -346,35 +270,22 @@ const AuthScreen = ({ navigation, route }: any) => {
   return (
     <KeyboardAvoidingView
       style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Header />
-
       <ScrollView keyboardShouldPersistTaps="handled">
         <View style={styles.topBarAlignmentContainer}>
           <BackButton onPress={handleBack} />
 
           <View style={styles.tabBarContainer}>
-            <TouchableOpacity
-              style={[
-                styles.tabButton,
-                activeTab === 'SignUp' && styles.activeTabButton,
-              ]}
+            <TouchableOpacity 
+              style={[styles.tabButton, activeTab === 'SignUp' && styles.activeTabButton]}
               onPress={() => {
                 setActiveTab('SignUp');
                 setStep(1);
                 setErrors({});
               }}
             >
-              <Text
-                style={[
-                  styles.tabButtonText,
-                  activeTab === 'SignUp' &&
-                    styles.activeTabButtonText,
-                ]}
-              >
-                Sign up
-              </Text>
+              <Text style={[styles.tabButtonText,activeTab === 'SignUp' && styles.activeTabButtonText]}>Sign up</Text>
             </TouchableOpacity>
 
             <TouchableOpacity

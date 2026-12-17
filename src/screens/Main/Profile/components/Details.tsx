@@ -4,7 +4,7 @@ export const Details = ({ data }: any) => {
     const detailsData = data || {};
 
     return (
-        <View>
+        <View style = {{gap:10}}>
             <Text style={styles.heading}>Personal details</Text>
 
             <View style={styles.card}>

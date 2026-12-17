@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, ReactNode , useEffect} from 'react';
 import { Product } from '@/types/product';
-import { searchProductsApi } from '@/services/productService';
+// import { searchProductsApi } from '@/services';
 
 type ProductType = {
   products: Product[];
