@@ -26,7 +26,7 @@ Screenshots are arranged in tables with up to **four screenshots per row**.
 
 | Home welcome | Home dashboard | Home with journeys & essentials | My adventures |
 |---|---|---|---|
-| <img src="screenshots/home-welcome.png" width="170" alt="Home welcome screen" /> | <img src="screenshots/home-dashboard.png" width="170" alt="Home dashboard" /> | <img src="screenshots/home-journeys-preview.png" width="170" alt="Home with journeys and essentials" /> | <img src="screenshots/my-adventures.png" width="170" alt="My adventures" /> |
+| <img src="screenshots/home-screen.png" width="170" alt="Home welcome screen" /> | <img src="screenshots/home-dashboard.png" width="170" alt="Home dashboard" /> | <img src="screenshots/home-journeys-preview.png" width="170" alt="Home with journeys and essentials" /> | <img src="screenshots/my-adventures.png" width="170" alt="My adventures" /> |
 
 | Camera capture | Gallery | Create a journey |
 |---|---|---|
@@ -36,7 +36,7 @@ Screenshots are arranged in tables with up to **four screenshots per row**.
 
 | Shopping catalogue | Family frame product | Fragrance product | Wishlist |
 |---|---|---|---|
-| <img src="screenshots/shopping-catalogue.png" width="170" alt="Shopping catalogue" /> | <img src="screenshots/product-detail-family-frame.png" width="170" alt="Family frame product detail" /> | <img src="screenshots/product-detail-fragrance.png" width="170" alt="Fragrance product detail" /> | <img src="screenshots/wishlist.png" width="170" alt="Wishlist" /> |
+| <img src="screenshots/shopping-catalogue.png" width="170" alt="Shopping catalogue" /> | <img src="screenshots/travel-essential-detail.png" width="170" alt="Family frame product detail" /> | <img src="screenshots/product-detail-fragrance.png" width="170" alt="Fragrance product detail" /> | <img src="screenshots/wishlist.png" width="170" alt="Wishlist" /> |
 
 | Cart | Checkout | Order confirmation | Orders |
 |---|---|---|---|
