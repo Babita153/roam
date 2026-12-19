@@ -26,7 +26,7 @@ Screenshots are arranged in tables with up to **four screenshots per row**.
 
 | Home welcome | Home dashboard | Home with journeys & essentials | My adventures |
 |---|---|---|---|
-| <img src="screenshots/home-screen.png" width="170" alt="Home welcome screen" /> | <img src="screenshots/home-dashboard.png" width="170" alt="Home dashboard" /> | <img src="screenshots/home-journeys-preview.png" width="170" alt="Home with journeys and essentials" /> | <img src="screenshots/my-adventures.png" width="170" alt="My adventures" /> |
+| <img src="screenshots/home-screen.png" width="170" alt="Home welcome screen" /> | <img src="screenshots/home-dashboard.png" width="170" alt="Home dashboard" /> | <img src="screenshots/shopping-catalog.png" width="170" alt="Home with journeys and essentials" /> | <img src="screenshots/my-adventures.png" width="170" alt="My adventures" /> |
 
 | Camera capture | Gallery | Create a journey |
 |---|---|---|
@@ -34,13 +34,13 @@ Screenshots are arranged in tables with up to **four screenshots per row**.
 
 ### Shopping & Orders
 
-| Shopping catalogue | Family frame product | Fragrance product | Wishlist |
+| Shopping catalogue | Product Detail | Product Detail | Wishlist |
 |---|---|---|---|
-| <img src="screenshots/shopping-catalogue.png" width="170" alt="Shopping catalogue" /> | <img src="screenshots/travel-essential-detail.png" width="170" alt="Family frame product detail" /> | <img src="screenshots/product-detail-fragrance.png" width="170" alt="Fragrance product detail" /> | <img src="screenshots/wishlist.png" width="170" alt="Wishlist" /> |
+| <img src="screenshots/shopping-catalogue.png" width="170" alt="Shopping catalogue" /> | <img src="screenshots/travel-essential-detail.png" width="170" alt="Family frame product detail" /> | <img src="screenshots/travel-essentail-product.png" width="170" alt="Fragrance product detail" /> | <img src="screenshots/wishlist.png" width="170" alt="Wishlist" /> |
 
 | Cart | Checkout | Order confirmation | Orders |
 |---|---|---|---|
-| <img src="screenshots/cart.png" width="170" alt="Shopping cart" /> | <img src="screenshots/checkout.png" width="170" alt="Checkout" /> | <img src="screenshots/order-confirmation.png" width="170" alt="Order confirmation" /> | <img src="screenshots/orders.png" width="170" alt="Orders" /> |
+| <img src="screenshots/cart.png" width="170" alt="Shopping cart" /> | <img src="screenshots/checkout.png" width="170" alt="Checkout" /> | <img src="screenshots/checkout-success.png" width="170" alt="Order confirmation" /> | <img src="screenshots/orders.png" width="170" alt="Orders" /> |
 
 | Order summary |
 |---|
