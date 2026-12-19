@@ -34,17 +34,13 @@ Screenshots are arranged in tables with up to **four screenshots per row**.
 
 ### Shopping & Orders
 
-| Shopping catalogue | Product Detail | Product Detail | Wishlist |
+| Product Detail | Product Detail | Wishlist | Cart |
 |---|---|---|---|
-| <img src="screenshots/shopping-catalog.png" width="170" alt="Shopping catalogue" /> | <img src="screenshots/travel-essential-detail.png" width="170" alt="Family frame product detail" /> | <img src="screenshots/travel-essential-product.png" width="170" alt="Fragrance product detail" /> | <img src="screenshots/wishlist.png" width="170" alt="Wishlist" /> |
+| <img src="screenshots/travel-essential-detail.png" width="170" alt="Family frame product detail" /> | <img src="screenshots/travel-essential-product.png" width="170" alt="Fragrance product detail" /> | <img src="screenshots/wishlist.png" width="170" alt="Wishlist" /> | <img src="screenshots/cart.png" width="170" alt="Shopping cart" /> |
 
-| Cart | Checkout | Order confirmation | Orders |
+| Checkout | Order confirmation | Orders | Order summary |
 |---|---|---|---|
-| <img src="screenshots/cart.png" width="170" alt="Shopping cart" /> | <img src="screenshots/checkout.png" width="170" alt="Checkout" /> | <img src="screenshots/checkout-success.png" width="170" alt="Order confirmation" /> | <img src="screenshots/orders.png" width="170" alt="Orders" /> |
-
-| Order summary |
-|---|
-| <img src="screenshots/order-summary.png" width="170" alt="Order summary" /> |
+ <img src="screenshots/checkout.png" width="170" alt="Checkout" /> | <img src="screenshots/checkout-success.png" width="170" alt="Order confirmation" /> | <img src="screenshots/orders.png" width="170" alt="Orders" /> | <img src="screenshots/order-summary.png" width="170" alt="Order summary" /> |
 
 ### Profile & Chat
 
