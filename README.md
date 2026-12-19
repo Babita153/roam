@@ -14,55 +14,47 @@ Roam is a cross-platform mobile application built with **React Native** and **Ex
 
 ## App Screenshots
 
+Screenshots are arranged in tables with up to **four screenshots per row**.
+
+### App Icon
+
+| Roam App |
+|---|
+| <img src="screenshots/app-icon.png" width="150" alt="Roam app icon" /> |
+
 ### Home & Travel Journeys
 
-| Home | Home dashboard |
-|---|---|
-| ![Home screen](screenshots/home-screen.png) | ![Home dashboard](screenshots/home-dashboard.png) |
+| Home welcome | Home dashboard | Home with journeys & essentials | My adventures |
+|---|---|---|---|
+| <img src="screenshots/home-welcome.png" width="170" alt="Home welcome screen" /> | <img src="screenshots/home-dashboard.png" width="170" alt="Home dashboard" /> | <img src="screenshots/home-journeys-preview.png" width="170" alt="Home with journeys and essentials" /> | <img src="screenshots/my-adventures.png" width="170" alt="My adventures" /> |
 
-| My adventures | Create a journey |
-|---|---|
-| ![My adventures](screenshots/my-adventures.png) | ![Create a journey](screenshots/create-journey.png) |
-
-| Camera capture | Gallery |
-|---|---|
-| ![Camera capture](screenshots/camera-capture.png) | ![Gallery](screenshots/gallery.png) |
+| Camera capture | Gallery | Create a journey |
+|---|---|---|
+| <img src="screenshots/camera-capture.png" width="170" alt="Camera capture" /> | <img src="screenshots/gallery.png" width="170" alt="Gallery" /> | <img src="screenshots/create-journey.png" width="170" alt="Create a journey" /> |
 
 ### Shopping & Orders
 
-| Shopping catalogue | Travel essentials |
-|---|---|
-| ![Shopping catalogue](screenshots/shopping-catalog.png) | ![Travel essentials](screenshots/home-travel-essentials.png) |
+| Shopping catalogue | Family frame product | Fragrance product | Wishlist |
+|---|---|---|---|
+| <img src="screenshots/shopping-catalogue.png" width="170" alt="Shopping catalogue" /> | <img src="screenshots/product-detail-family-frame.png" width="170" alt="Family frame product detail" /> | <img src="screenshots/product-detail-fragrance.png" width="170" alt="Fragrance product detail" /> | <img src="screenshots/wishlist.png" width="170" alt="Wishlist" /> |
 
-| Product details | Wishlist |
-|---|---|
-| ![Product details](screenshots/travel-essential-product.png) | ![Wishlist](screenshots/wishlist.png) |
+| Cart | Checkout | Order confirmation | Orders |
+|---|---|---|---|
+| <img src="screenshots/cart.png" width="170" alt="Shopping cart" /> | <img src="screenshots/checkout.png" width="170" alt="Checkout" /> | <img src="screenshots/order-confirmation.png" width="170" alt="Order confirmation" /> | <img src="screenshots/orders.png" width="170" alt="Orders" /> |
 
-| Cart | Checkout |
-|---|---|
-| ![Cart](screenshots/cart.png) | ![Checkout](screenshots/checkout.png) |
-
-| Order confirmation | Orders |
-|---|---|
-| ![Order confirmation](screenshots/checkout-success.png) | ![Orders](screenshots/orders.png) |
-
-| Order summary | Product detail |
-|---|---|
-| ![Order summary](screenshots/order-summary.png) | ![Product detail](screenshots/travel-essential-detail.png) |
+| Order summary |
+|---|
+| <img src="screenshots/order-summary.png" width="170" alt="Order summary" /> |
 
 ### Profile & Chat
 
-| Profile | Profile details |
-|---|---|
-| ![Profile](screenshots/profile.png) | ![Profile details](screenshots/profile-details.png) |
-
-| Edit profile | Chat list |
-|---|---|
-| ![Edit profile](screenshots/edit-profile.png) | ![Chat list](screenshots/chat-list.png) |
+| Profile details | User profile | Edit profile | Chat list |
+|---|---|---|---|
+| <img src="screenshots/profile-details.png" width="170" alt="Profile details" /> | <img src="screenshots/profile.png" width="170" alt="User profile" /> | <img src="screenshots/edit-profile.png" width="170" alt="Edit profile" /> | <img src="screenshots/chat-list.png" width="170" alt="Chat list" /> |
 
 | Chat conversation | New chat |
 |---|---|
-| ![Chat conversation](screenshots/chat-conversation.png) | ![New chat](screenshots/new-chat.png) |
+| <img src="screenshots/chat-conversation.png" width="170" alt="Chat conversation" /> | <img src="screenshots/new-chat.png" width="170" alt="New chat" /> |
 
 ## Tech Stack
 
@@ -72,14 +64,6 @@ Roam is a cross-platform mobile application built with **React Native** and **Ex
 - **Backend & Real-Time Services:** Firebase Authentication, Cloud Firestore / Realtime Database, Firebase Storage
 - **Local Storage:** AsyncStorage
 - **Icons:** Ionicons (`@react-native-vector-icons/ionicons`)
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js (LTS recommended)
-- npm or yarn
-- Expo Go for quick device testing, or Xcode / Android Studio for simulators and emulators
 
 ### Installation
 
@@ -115,8 +99,6 @@ Roam is a cross-platform mobile application built with **React Native** and **Ex
 
 ## Project Status
 
-Roam combines travel journaling, shopping workflows, user profiles, and real-time chat in a single mobile application. The screenshots above show selected screens from the app.
+Roam brings travel journaling, shopping workflows, user profiles, and real-time chat together in a single mobile application. The screenshots above show selected screens from the app.
 
-## Screenshots Folder
 
-All screenshots are stored in the [`screenshots/`](screenshots/) directory and are referenced using relative paths, so they will display correctly on GitHub.
